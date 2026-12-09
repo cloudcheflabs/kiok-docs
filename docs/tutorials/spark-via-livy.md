@@ -66,7 +66,7 @@ Other prerequisites:
 - A host with Docker (Engine ≥ 27, Compose v2). The stack needs roughly **3 GiB
   RAM** and a couple of free CPUs.
 - The kiok distribution built locally — `./package.sh` from the kiok repo root
-  produces `build/kiok-1.0.0-SNAPSHOT.tar.gz` plus the matching image input.
+  produces `build/kiok-1.1.0.tar.gz` plus the matching image input.
 - `bash`, `curl`, `jq`, `python3` on the operator's machine.
 
 Set `$KIOK` and `$KTOK` from the
@@ -185,7 +185,7 @@ services:
   master:
     build:
       context: .
-      args: { VERSION: 1.0.0-SNAPSHOT }
+      args: { VERSION: 1.1.0 }
     container_name: kiok-livy-master
     hostname: master
     ports: ["18080:8080"]
@@ -209,7 +209,7 @@ services:
   worker:
     build:
       context: .
-      args: { VERSION: 1.0.0-SNAPSHOT }
+      args: { VERSION: 1.1.0 }
     container_name: kiok-livy-worker
     depends_on:
       zookeeper: { condition: service_healthy }
@@ -232,7 +232,7 @@ Build the kiok dist, bring the stack up:
 
 ```bash
 cd ~/project/kiok
-./package.sh                                  # build kiok-1.0.0-SNAPSHOT
+./package.sh                                  # build kiok-1.1.0
 docker compose -f docker-compose-livy-e2e.yml up -d --build
 ```
 

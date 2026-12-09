@@ -12,14 +12,14 @@ This page walks through downloading the kiok distribution and bringing up an eva
 ## Download the Release Archive
 
 ```bash
-curl -L -O https://github.com/cloudcheflabs/kiok-pack/releases/download/kiok-archive/kiok-1.0.0.tar.gz
+curl -L -O https://github.com/cloudcheflabs/kiok-pack/releases/download/kiok-archive/kiok-1.1.0.tar.gz
 ```
 
 Extract the archive and change into the resulting directory:
 
 ```bash
-tar zxvf kiok-1.0.0.tar.gz
-cd kiok-1.0.0
+tar zxvf kiok-1.1.0.tar.gz
+cd kiok-1.1.0
 ```
 
 The archive ships with the layout below:

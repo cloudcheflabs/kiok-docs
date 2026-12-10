@@ -27,6 +27,9 @@ The worker then polls `GET /v1/api/job/status/{jobId}` and `GET /v1/api/job/{job
 !!! note "Worker-restart resume"
     Like the `livy` and `trino` operators, an `ontul` task records ontul's `jobId` on `TaskRun.externalId`. If the kiok worker driving the task restarts, it **resumes** polling the same ontul job instead of submitting a duplicate. If the ontul master dropped the job (e.g. it too restarted), the resume fails fast rather than polling a 404 forever.
 
+!!! tip "Checking the data a job wrote"
+    `ontul.jobType: DQ` is a fifth shape that submits no job: it asks ontul to check a table against its data quality rules and fails the task when a blocking rule fails. See [Data Quality Gate (Ontul)](ontul-data-quality.md).
+
 ## Where the JAR / Python lives
 
 This is the operator's central decision. `ontul.deps` (CLASS/PYTHON) and `ontul.scriptPath` (PYTHON) each accept **either** an already-remote URI **or** a local path on the kiok worker:
@@ -297,7 +300,7 @@ The packaged distribution ships all of these under `examples/` (`ontul_s3_jobs.y
 |---|---|
 | `ontul.url` | Ontul master base URL, e.g. `https://ontul-master:9090` (required) |
 | `ontul.token` | Ontul **user token** (the long-lived `OTOK…` value issued with an ontul access key, i.e. `ONTUL_USER_TOKEN`); typically `${secret.ontulToken}`. Sent as `Authorization: Token <token>` — an opaque, non-expiring credential, **not** a short-lived JWT, so it needs no periodic refresh |
-| `ontul.jobType` | `BATCH` (default) / `STREAMING` / `CLASS` / `PYTHON` |
+| `ontul.jobType` | `BATCH` (default) / `STREAMING` / `CLASS` / `PYTHON` / `DQ` (a data quality check, not a job — see [Data Quality Gate](ontul-data-quality.md)) |
 | `ontul.jobName` | Display name for the ontul job (defaults to the task id) |
 | `ontul.className` | Java entrypoint — required for `CLASS` |
 | `ontul.scriptPath` | Python entrypoint path — required for `PYTHON` (local file staged when `depsConnectionId` is set) |
@@ -306,6 +309,7 @@ The packaged distribution ships all of these under `examples/` (`ontul_s3_jobs.y
 | `ontul.jobConfig` | Map forwarded verbatim as ontul's job-level `config` (e.g. `ontul.job.driver.mode`, `ontul.deps.s3.connectionId`) |
 | `ontul.depsConnectionId` | kiok connection-store S3 connection id used to upload local deps. Omit when all paths are already remote |
 | `ontul.depsS3Prefix` | Key prefix (default `staging/ontul-deps`) or a full `s3://other-bucket/prefix` URI |
+| `ontul.dq.table`, `ontul.dq.branch`, `ontul.dq.publish`, `ontul.dq.quarantine` | Only for `jobType: DQ` — see [Data Quality Gate](ontul-data-quality.md) |
 | `ontul.pollIntervalMs` | status/log poll cadence; default 2000 |
 
 ## Credentials and date handling

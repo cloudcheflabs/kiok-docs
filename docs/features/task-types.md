@@ -200,6 +200,8 @@ Submits a job to an [ontul](https://cloudcheflabs.github.io/ontul-docs) cluster 
 - **`CLASS`** — `ontul.className` plus a `ontul.deps` array of JAR paths.
 - **`PYTHON`** — `ontul.scriptPath` plus optional `ontul.deps`.
 
+A fifth value, **`DQ`**, submits no job: it asks ontul to check `ontul.dq.table` against its data quality rules and fails the task when a blocking rule fails, so the tasks after it are skipped. See [Data Quality Gate (Ontul)](ontul-data-quality.md).
+
 !!! tip
     This section is a summary. For the full operator guide — S3-hosted vs locally-staged artifacts, the three authoring forms, the ontul job sources, and the complete config reference — see [Ontul Operator](ontul-operator.md).
 

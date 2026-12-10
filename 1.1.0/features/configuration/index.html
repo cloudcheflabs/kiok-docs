@@ -2188,6 +2188,16 @@
 <td><code>4</code></td>
 <td>I/O worker threads for each node's internal NIO server (used by both master and worker), sizing the event-loop pool handling node-to-node RPC.</td>
 </tr>
+<tr>
+<td><code>kiok.protocol.internal.connect.timeout.seconds</code></td>
+<td><code>10</code></td>
+<td>Limit (seconds) for opening an internal connection to another node. Raise it on a slow or lossy network. Before 1.1.0 it could only be set as a JVM system property of the same name; that still works and wins over the file.</td>
+</tr>
+<tr>
+<td><code>kiok.protocol.internal.write.timeout.seconds</code></td>
+<td><code>10</code></td>
+<td>Limit (seconds) for writing one request or response to another node over the internal protocol. Same note as above.</td>
+</tr>
 </tbody>
 </table>
 <h2 id="kms">KMS</h2>
@@ -2691,6 +2701,11 @@ the next restart, silently. See <a href="../sso/">Single Sign-On</a>.</p>
 <td>Interval (ms) between git pulls when git sync is enabled.</td>
 </tr>
 <tr>
+<td><code>kiok.gitsync.python.compile.timeout.ms</code></td>
+<td><code>60000</code></td>
+<td>Limit (ms) for compiling one Python DAG file of a synced repository. A file that runs out is reported as a compile error of that file; the other files are still synced.</td>
+</tr>
+<tr>
 <td><code>kiok.gitsync.repos</code></td>
 <td><em>(empty)</em></td>
 <td><strong>Optional, read once.</strong> Seeds the repository list when a leader finds none stored; afterwards repositories are managed in the admin UI / API and this value is ignored. Comma-separated entries <code>&lt;name&gt;|&lt;url&gt;|&lt;ref&gt;|&lt;subpath&gt;|&lt;credentialConnectionId&gt;</code> (only name and url required; <code>ref</code> may be <code>tag:&lt;name&gt;</code>). Without a credential connection id, a connection named <code>&lt;name&gt;</code> is used if it exists. See <a href="../git-sync/#seeding-from-kiokproperties">Git Sync</a>.</td>
@@ -2916,6 +2931,16 @@ the next restart, silently. See <a href="../sso/">Single Sign-On</a>.</p>
 <td><code>kiok.task.http.connect.timeout.ms</code></td>
 <td><code>10000</code></td>
 <td>TCP connect timeout (ms) for the HTTP task runner. Bounds only connection establishment; the overall request is still bounded by the DAG/task execution timeout.</td>
+</tr>
+<tr>
+<td><code>kiok.task.http.request.timeout.ms</code></td>
+<td><code>0</code></td>
+<td>Limit (ms) of one control request a <code>trino</code>, <code>ontul</code> or <code>livy</code> task makes: submit, status poll, log fetch, cancel. <code>0</code> keeps each call's built-in limit (10 to 30 seconds). Raise it when the engine answers slowly under load: a status poll that runs out is retried at the next poll interval, a submit that runs out fails the task. It does not bound the task itself (that is the task timeout).</td>
+</tr>
+<tr>
+<td><code>kiok.task.ontul.dq.settle.timeout.ms</code></td>
+<td><code>60000</code></td>
+<td><a href="../ontul-data-quality/">Ontul data quality gate</a>: Ontul decides a run's status first, then copies the violating rows to the quarantine table, and only then marks the run finished. The gate waits for that mark; this is how long (ms) it waits after it has seen the verdict before judging the run as it is.</td>
 </tr>
 <tr>
 <td><code>kiok.task.ssl.trust.store</code></td>

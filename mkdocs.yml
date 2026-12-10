@@ -46,6 +46,7 @@ nav:
       - "Worker-Driver Execution": features/execution.md
       - "Task Types": features/task-types.md
       - "Ontul Operator": features/ontul-operator.md
+      - "Data Quality Gate (Ontul)": features/ontul-data-quality.md
       - "Date Placeholders": features/date-placeholders.md
       - "Git Sync": features/git-sync.md
       - "DAG Bundles": features/bundles.md

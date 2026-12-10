@@ -76,6 +76,8 @@ ZooKeeper backs master leader election, the node registry, the cluster-ready fla
 | Property | Default | Description |
 |---|---|---|
 | `kiok.internal.nio.worker.threads` | `4` | I/O worker threads for each node's internal NIO server (used by both master and worker), sizing the event-loop pool handling node-to-node RPC. |
+| `kiok.protocol.internal.connect.timeout.seconds` | `10` | Limit (seconds) for opening an internal connection to another node. Raise it on a slow or lossy network. Before 1.1.0 it could only be set as a JVM system property of the same name; that still works and wins over the file. |
+| `kiok.protocol.internal.write.timeout.seconds` | `10` | Limit (seconds) for writing one request or response to another node over the internal protocol. Same note as above. |
 
 ## KMS
 
@@ -224,6 +226,7 @@ When enabled, the leader periodically pulls DAG repositories so DAG definitions 
 |---|---|---|
 | `kiok.gitsync.enabled` | `false` | When `true`, the leader runs the git-sync loop pulling DAG repositories. When `false` nothing is pulled, **Sync now** (`POST /api/v1/admin/gitsync/sync`) is refused with `409`, and repositories can still be registered. See [Git Sync](git-sync.md#turning-it-on). |
 | `kiok.gitsync.interval.ms` | `60000` | Interval (ms) between git pulls when git sync is enabled. |
+| `kiok.gitsync.python.compile.timeout.ms` | `60000` | Limit (ms) for compiling one Python DAG file of a synced repository. A file that runs out is reported as a compile error of that file; the other files are still synced. |
 | `kiok.gitsync.repos` | *(empty)* | **Optional, read once.** Seeds the repository list when a leader finds none stored; afterwards repositories are managed in the admin UI / API and this value is ignored. Comma-separated entries `<name>|<url>|<ref>|<subpath>|<credentialConnectionId>` (only name and url required; `ref` may be `tag:<name>`). Without a credential connection id, a connection named `<name>` is used if it exists. See [Git Sync](git-sync.md#seeding-from-kiokproperties). |
 | `kiok.gitsync.checkout.dir` | `${kiok.base.data.dir}/gitsync` | Local directory where synced repositories are checked out. |
 
@@ -293,6 +296,8 @@ The schedule, the S3 target and [retention](backup.md#retention) (keep the newes
 | Property | Default | Description |
 |---|---|---|
 | `kiok.task.http.connect.timeout.ms` | `10000` | TCP connect timeout (ms) for the HTTP task runner. Bounds only connection establishment; the overall request is still bounded by the DAG/task execution timeout. |
+| `kiok.task.http.request.timeout.ms` | `0` | Limit (ms) of one control request a `trino`, `ontul` or `livy` task makes: submit, status poll, log fetch, cancel. `0` keeps each call's built-in limit (10 to 30 seconds). Raise it when the engine answers slowly under load: a status poll that runs out is retried at the next poll interval, a submit that runs out fails the task. It does not bound the task itself (that is the task timeout). |
+| `kiok.task.ontul.dq.settle.timeout.ms` | `60000` | [Ontul data quality gate](ontul-data-quality.md): Ontul decides a run's status first, then copies the violating rows to the quarantine table, and only then marks the run finished. The gate waits for that mark; this is how long (ms) it waits after it has seen the verdict before judging the run as it is. |
 | `kiok.task.ssl.trust.store` | *(empty)* | Worker-wide trust store (PEM / JKS / PKCS12) for HTTPS `trino`, `ontul`, `livy` and `http` tasks, so tasks need no `<prefix>.ssl.trustStore`. Trusted in addition to the JVM's default CAs; host names are still verified; a task's own `ssl.*` keys override it. Read on the workers. Env `KIOK_TASK_SSL_TRUST_STORE`. |
 | `kiok.task.ssl.trust.store.password` | *(empty)* | Password of a JKS / PKCS12 default trust store. Env `KIOK_TASK_SSL_TRUST_STORE_PASSWORD`. |
 | `kiok.task.ssl.trust.store.type` | *(empty = detect)* | `PEM` / `JKS` / `PKCS12`. |

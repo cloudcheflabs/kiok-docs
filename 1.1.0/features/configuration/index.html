@@ -1,0 +1,3056 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://cloudcheflabs.github.io/kiok-docs/1.1.0/features/configuration/">
+      
+      
+        <link rel="prev" href="../cluster-maintenance/">
+      
+      
+        <link rel="next" href="../network/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../images/logo/kiok-logo.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>Configuration Management - kiok</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#configuration-management" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="kiok" class="md-header__button md-logo" aria-label="kiok" data-md-component="logo">
+      
+  <img src="../../images/logo/kiok-logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            kiok
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Configuration Management
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="purple"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 6H7c-3.31 0-6 2.69-6 6s2.69 6 6 6h10c3.31 0 6-2.69 6-6s-2.69-6-6-6m0 10H7c-2.21 0-4-1.79-4-4s1.79-4 4-4h10c2.21 0 4 1.79 4 4s-1.79 4-4 4M7 9c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="lime"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 7H7a5 5 0 0 0-5 5 5 5 0 0 0 5 5h10a5 5 0 0 0 5-5 5 5 0 0 0-5-5m0 8a3 3 0 0 1-3-3 3 3 0 0 1 3-3 3 3 0 0 1 3 3 3 3 0 0 1-3 3"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../architecture/architecture/" class="md-tabs__link">
+          
+  
+  
+  Architecture
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../installation/installation/" class="md-tabs__link">
+          
+  
+  
+  Installation
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../dag-authoring/" class="md-tabs__link">
+          
+  
+  
+  Features
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../operations/operations/" class="md-tabs__link">
+          
+  
+  
+  Operations
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../tutorials/" class="md-tabs__link">
+          
+  
+  
+  Tutorials
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--lifted md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="kiok" class="md-nav__button md-logo" aria-label="kiok" data-md-component="logo">
+      
+  <img src="../../images/logo/kiok-logo.png" alt="logo">
+
+    </a>
+    kiok
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Architecture
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    kiok Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Installation
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../installation/installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Download & Install
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../installation/getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Features
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Features
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dag-authoring/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Authoring DAGs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../admin-ui/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Admin UI Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../distributed-architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Distributed Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../scheduler/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scheduler & Triggers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../execution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Worker-Driver Execution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../task-types/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Task Types
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ontul-operator/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ontul Operator
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ontul-data-quality/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data Quality Gate (Ontul)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../date-placeholders/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Date Placeholders
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../git-sync/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Git Sync
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bundles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DAG Bundles
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../job-logs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Job Logs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Encryption & Key Management
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../iam/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Identity & Access Management
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../auth-authz/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Authentication & Authorization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sso/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Single Sign-On (OIDC, SAML, LDAP)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../admin-password-recovery/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Admin Password Recovery
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../connections/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Connections
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../monitoring/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Monitoring & Metrics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../topology/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cluster Topology
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../backup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backup & Restore
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cluster-maintenance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cluster Maintenance Mode
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration Management
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration Management
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#priority-order" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Priority order
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#variable-substitution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Variable substitution
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#base" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Base
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#zookeeper" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ZooKeeper
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#master" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Master
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#worker" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Worker
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#internal-protocol-custom-nio" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Internal Protocol (custom NIO)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kms" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        KMS
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#iam" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        IAM
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#admin-recovery-socket" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Admin Recovery Socket
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#single-sign-on-oidc-saml-ldap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Single Sign-On (OIDC / SAML / LDAP)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Single Sign-On (OIDC / SAML / LDAP)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#identity-mapping-all-three-providers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Identity mapping (all three providers)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#openid-connect" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        OpenID Connect
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#saml-20" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SAML 2.0
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ldap-active-directory" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LDAP / Active Directory
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#metadata-dags-runs-schedules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Metadata (DAGs, runs, schedules)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#connections-git-creds-s3-creds-etc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Connections (git creds, S3 creds, etc.)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rpc-timeouts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RPC Timeouts
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#worker-health-check" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Worker Health Check
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#scheduler" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scheduler
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#git-sync" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Git Sync
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#job-logs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Job Logs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#backup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Backup
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#logging" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Logging
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#admin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Admin
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#metrics-collector" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Metrics Collector
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#s3-multipart" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        S3 Multipart
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#task-http-runner" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Task: HTTP runner
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#python-shell-python-task-execution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Python (shell + python task execution)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#client-sdk-properties-kiokuser" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Client / SDK properties (kiok.user.*)
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../network/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Network & Internal Communication
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../nic-fail-safety/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NIC Silent-Fail Safety
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Operations
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../operations/operations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cluster Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Tutorials
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/spark-iceberg-via-ssh/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Spark + Iceberg via SSH-to-Master
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/spark-via-livy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Spark via Apache Livy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="configuration-management">Configuration Management</h1>
+<p>kiok resolves configuration through a priority chain, so the same distribution runs unchanged across laptops, containers, and production hosts. The bundled <code>kiok.properties</code> ships every key with its default and an explanatory comment; this page mirrors that file as a complete reference.</p>
+<h2 id="priority-order">Priority order</h2>
+<p>Every key is resolved highest-to-lowest:</p>
+<ol>
+<li><strong>System property</strong> — a <code>-D</code> flag on the command line, e.g. <code>-Dkiok.master.admin.port=8080</code>.</li>
+<li><strong>Environment variable</strong> — the property name uppercased with dots replaced by underscores: <code>kiok.master.admin.port</code> → <code>KIOK_MASTER_ADMIN_PORT</code>.</li>
+<li><strong>Properties file</strong> — the <code>kiok.properties</code> defaults shipped inside the distribution (classpath), then any external <code>--config</code> file.</li>
+<li><strong>Hard-coded default</strong> — the fallback baked into <code>KiokConfig</code>.</li>
+</ol>
+<p>A value set at a higher level overrides the same key set lower down.</p>
+<h2 id="variable-substitution">Variable substitution</h2>
+<p>Properties may reference other properties with <code>${...}</code>. Most on-disk stores derive from a single base directory, and <code>${user.dir}</code> expands to the process working directory:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="na">kiok.base.data.dir</span><span class="o">=</span><span class="s">./data</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="na">kiok.metadata.rocksdb.path</span><span class="o">=</span><span class="s">${kiok.base.data.dir}/metadata</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="na">kiok.log.path</span><span class="o">=</span><span class="s">${user.dir}/logs</span>
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Optional keys</p>
+<p>Keys marked <strong>optional</strong> below are commented out (or blank) in the shipped file. They take effect only when you set them via the properties file, an environment variable, or a <code>-D</code> system property. The <code>kiok.user.*</code> client credentials are supplied by <strong>clients</strong> (the Java/Python SDKs and <code>submit.sh</code>) at submit time and are never read from the server-side file.</p>
+</div>
+<h2 id="base">Base</h2>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>kiok.base.data.dir</code></td>
+<td><code>./data</code></td>
+<td>Root directory for all local on-disk node state. Most paths below default to a subdirectory of this. Point it at a persistent volume — ephemeral storage loses all node state on restart.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="zookeeper">ZooKeeper</h2>
+<p>ZooKeeper backs master leader election, the node registry, the cluster-ready flag and SAML assertion replay protection. Every master and worker in a cluster must point at the same ensemble.</p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>kiok.zk.serverList</code></td>
+<td><code>localhost:2181</code></td>
+<td>Comma-separated ZooKeeper connect string (<code>host:port,...</code>).</td>
+</tr>
+<tr>
+<td><code>kiok.zk.rootPath</code></td>
+<td><code>/kiok</code></td>
+<td>ZooKeeper namespace (chroot) for all kiok znodes, so multiple clusters can share one ensemble.</td>
+</tr>
+<tr>
+<td><code>kiok.zk.sessionTimeoutMs</code></td>
+<td><code>30000</code></td>
+<td>Session timeout (ms). On expiry, ephemeral znodes (e.g. leadership) drop and re-election triggers. Larger tolerates GC/network pauses but detects failures slower.</td>
+</tr>
+<tr>
+<td><code>kiok.zk.connectionTimeoutMs</code></td>
+<td><code>10000</code></td>
+<td>Maximum time (ms) to wait when first establishing the TCP connection to ZooKeeper.</td>
+</tr>
+<tr>
+<td><code>kiok.zk.topology.probe.timeout.ms</code></td>
+<td><code>2000</code></td>
+<td>Connect and read timeout (ms) of the <code>srvr</code> / <code>conf</code> probes the admin <strong>Topology</strong> page sends to each ZooKeeper server (<code>conf</code> reads the server id; whitelist it — see <a href="../topology/#server-ids-myid">Server ids</a>); a server that does not answer within it is shown <code>down</code>. Servers are probed in parallel. See <a href="../topology/#zookeeper-ensemble">Cluster Topology</a>.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="master">Master</h2>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>kiok.master.host</code></td>
+<td><code>0.0.0.0</code></td>
+<td>Bind address for the master's listeners. <code>0.0.0.0</code> listens on all interfaces; set a specific IP to restrict exposure.</td>
+</tr>
+<tr>
+<td><code>kiok.master.admin.port</code></td>
+<td><code>8080</code></td>
+<td>TCP port for the admin HTTP server (REST API + admin UI + auth). Operators and the admin UI connect here.</td>
+</tr>
+<tr>
+<td><code>kiok.master.admin.context.path</code></td>
+<td><code>/</code></td>
+<td>HTTP context-path prefix the admin server is mounted under. Set e.g. <code>/kiok</code> to serve behind a reverse-proxy path prefix.</td>
+</tr>
+<tr>
+<td><code>kiok.master.internal.port</code></td>
+<td><code>19999</code></td>
+<td>TCP port for the internal node-to-node binary NIO protocol. Workers and other masters connect here; keep it firewalled to the cluster.</td>
+</tr>
+<tr>
+<td><code>kiok.master.admin.worker.threads</code></td>
+<td><code>8</code></td>
+<td>Thread-pool size serving admin HTTP requests. Raise for higher concurrent admin/API load.</td>
+</tr>
+<tr>
+<td><code>kiok.master.admin.ui.static.path</code></td>
+<td><code>./admin-ui</code></td>
+<td>Filesystem path to the static admin UI assets served by the admin HTTP server.</td>
+</tr>
+<tr>
+<td><code>kiok.master.broadcast.timeout.ms</code></td>
+<td><code>5000</code></td>
+<td>Timeout (ms) for a leader's fan-out RPC to all registered nodes.</td>
+</tr>
+<tr>
+<td><code>kiok.master.leader.deference.window.ms</code></td>
+<td><code>3000</code></td>
+<td>Sticky-incumbent election: on restart a former leader defers joining the election this long if a prior leader still appears alive, so the incumbent reclaims leadership without a disruptive toggle. <code>0</code> disables.</td>
+</tr>
+<tr>
+<td><code>kiok.master.startup.leader.timeout.ms</code></td>
+<td><code>30000</code></td>
+<td>Startup gate (ms): how long a master waits at boot for leadership to resolve before proceeding (logs a warning and continues on timeout).</td>
+</tr>
+<tr>
+<td><code>kiok.master.startup.follower.timeout.ms</code></td>
+<td><code>60000</code></td>
+<td>Startup gate (ms): how long a follower master waits for the leader to become ready before fetching cluster state. Should exceed the leader's own startup time.</td>
+</tr>
+<tr>
+<td><code>kiok.master.startup.poll.interval.ms</code></td>
+<td><code>100</code></td>
+<td>Poll interval (ms) inside master startup wait-loops. Lower wakes faster but burns more idle CPU. Floored to 1 ms.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="worker">Worker</h2>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>kiok.worker.host</code></td>
+<td><code>0.0.0.0</code></td>
+<td>Bind address for the worker's internal NIO listener. <code>0.0.0.0</code> = all interfaces.</td>
+</tr>
+<tr>
+<td><code>kiok.worker.internal.port</code></td>
+<td><code>19998</code></td>
+<td>TCP port for the worker's internal node-to-node binary NIO protocol. The leader connects here to assign DAG runs and push state.</td>
+</tr>
+<tr>
+<td><code>kiok.worker.shutdown.drain.timeout.seconds</code></td>
+<td><code>60</code></td>
+<td>Graceful-shutdown drain window (seconds): on shutdown the worker stops accepting new work and waits up to this long for in-flight tasks before forcing exit.</td>
+</tr>
+<tr>
+<td><code>kiok.worker.task.slots</code></td>
+<td><code>8</code></td>
+<td>Maximum tasks this worker runs concurrently (its task-slot capacity). Raising it increases per-worker throughput at the cost of CPU/memory/IO contention.</td>
+</tr>
+<tr>
+<td><code>kiok.worker.startup.leader.timeout.ms</code></td>
+<td><code>120000</code></td>
+<td>Startup gate (ms): how long a worker waits at boot for the master leader to become ready before fetching cluster state (logs a warning and continues on timeout).</td>
+</tr>
+<tr>
+<td><code>kiok.worker.startup.poll.interval.ms</code></td>
+<td><code>1000</code></td>
+<td>Poll interval (ms) inside the worker's await-leader-ready loop. Floored to 1 ms.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="internal-protocol-custom-nio">Internal Protocol (custom NIO)</h2>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>kiok.internal.nio.worker.threads</code></td>
+<td><code>4</code></td>
+<td>I/O worker threads for each node's internal NIO server (used by both master and worker), sizing the event-loop pool handling node-to-node RPC.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="kms">KMS</h2>
+<p>The built-in KMS performs envelope encryption of at-rest stores and, optionally, the internal protocol.</p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>kiok.kms.enabled</code></td>
+<td><code>true</code></td>
+<td>Master switch for the built-in KMS. When <code>true</code>, a <code>KIOK_MASTER_KEY</code> must be available to unseal it. Disabling turns off encryption of metadata/IAM/connection/job-log data, and backups are refused (they would carry every secret in the clear).</td>
+</tr>
+<tr>
+<td><code>kiok.kms.rocksdb.path</code></td>
+<td><code>${kiok.base.data.dir}/kms</code></td>
+<td>RocksDB directory where the KMS persists wrapped data-encryption keys. Must be persistent and protected.</td>
+</tr>
+<tr>
+<td><code>kiok.kms.master.key.env</code></td>
+<td><code>KIOK_MASTER_KEY</code></td>
+<td>Name of the environment variable holding the KMS master-key passphrase (the var name, not the key). Stretched via PBKDF2 to derive the key that unseals the KMS.</td>
+</tr>
+<tr>
+<td><code>kiok.kms.pbkdf2.iterations</code></td>
+<td><code>200000</code></td>
+<td>PBKDF2 iteration count for deriving the KMS root key. Higher is stronger but slows unseal at startup; changing it after keys are written may break unsealing of existing data.</td>
+</tr>
+<tr>
+<td><code>kiok.kms.encrypt.internal.protocol</code></td>
+<td><code>true</code></td>
+<td>When <code>true</code>, internal node-to-node NIO payloads are KMS-encrypted in transit. Set <code>false</code> only on a fully trusted network. Effective only when KMS is enabled.</td>
+</tr>
+<tr>
+<td><code>kiok.kms.internal.protocol.key.id</code></td>
+<td><code>internal-protocol</code></td>
+<td>KMS key id used to encrypt/decrypt internal-protocol payloads. All nodes must agree on this id.</td>
+</tr>
+<tr>
+<td><code>kiok.kms.fetch.max.retries</code></td>
+<td><code>60</code></td>
+<td>Worker state-fetch retry budget: attempts a worker makes to fetch KMS/IAM/connection/metadata snapshots from a ready master at startup before giving up.</td>
+</tr>
+<tr>
+<td><code>kiok.kms.fetch.retry.interval.ms</code></td>
+<td><code>1000</code></td>
+<td>Delay (ms) between worker state-fetch retry attempts.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="iam">IAM</h2>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>kiok.iam.rocksdb.path</code></td>
+<td><code>${kiok.base.data.dir}/iam</code></td>
+<td>RocksDB directory for the IAM store (users, roles, credentials). Persistent; contents are envelope-encrypted by KMS.</td>
+</tr>
+<tr>
+<td><code>kiok.iam.admin.user</code></td>
+<td><code>admin</code></td>
+<td>Bootstrap admin username created on first startup if no users exist.</td>
+</tr>
+<tr>
+<td><code>kiok.iam.admin.password</code></td>
+<td><code>admin</code></td>
+<td>Bootstrap admin password seeded on first startup. <strong>Change this</strong> in any real deployment (or reset later via the admin recovery socket).</td>
+</tr>
+<tr>
+<td><code>kiok.auth.password.hash.iterations</code></td>
+<td><code>600000</code></td>
+<td>PBKDF2-HMAC-SHA256 iteration count for local passwords. The count travels inside each stored hash, so raising it does not invalidate existing passwords — a password is rewritten at the new cost on its owner's next successful login. Lower it only for tests.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="admin-recovery-socket">Admin Recovery Socket</h2>
+<p>Used by <code>bin/kiok-cli.sh</code> (<code>ping</code>, <code>iam:reset-password</code>). Local Unix domain socket
+only — never exposed on the network; the socket's mode <code>600</code> is the authentication.
+See <a href="../admin-password-recovery/">Admin Password Recovery</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>kiok.admin.socket.enabled</code></td>
+<td><code>true</code></td>
+<td>Whether the master exposes the local recovery socket. <code>false</code> removes the local recovery path entirely.</td>
+</tr>
+<tr>
+<td><code>kiok.admin.socket.path</code></td>
+<td><code>${kiok.base.data.dir}/admin.sock</code></td>
+<td>Filesystem path of the socket. Must be on a local filesystem that supports Unix domain sockets (not a networked mount); recreated on every master start.</td>
+</tr>
+<tr>
+<td><code>kiok.admin.socket.forward.timeout.ms</code></td>
+<td><code>30000</code></td>
+<td>How long <code>kiok-cli iam:reset-password</code> on a <strong>follower</strong> waits for the leader to apply the forwarded reset. No leader, or no answer in time, makes the CLI exit 1 naming the leader; the leader discards a forwarded reset that reaches it after a third of this window.</td>
+</tr>
+<tr>
+<td><code>kiok.admin.socket.marker.file</code></td>
+<td><code>master.socket</code></td>
+<td>Name of the file under <code>&lt;kiok.home&gt;/bin</code> where the master writes the socket path it actually bound to. <code>bin/kiok-cli.sh</code> prefers that published path over re-deriving one from this file, since <code>kiok.base.data.dir</code> can be overridden with <code>-D</code> at launch or edited after startup. Removed on shutdown.</td>
+</tr>
+<tr>
+<td><code>kiok.iam.audit.dir</code></td>
+<td><code>${kiok.base.data.dir}/iam-audit</code></td>
+<td>Directory holding the append-only audit log of socket operations (<code>reset.log</code>, mode <code>600</code>). The plaintext password is never written there.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="single-sign-on-oidc-saml-ldap">Single Sign-On (OIDC / SAML / LDAP)</h2>
+<p>Every key here can also be set from the console under <strong>Settings → SSO</strong>, which stores
+it in the replicated metadata store and applies it on every master with no restart.
+<strong>Stored settings win over this file</strong>: the file brings a cluster up, and the console is
+how it is changed afterwards — if the file won, a console change would be reverted by
+the next restart, silently. See <a href="../sso/">Single Sign-On</a>.</p>
+<h3 id="identity-mapping-all-three-providers">Identity mapping (all three providers)</h3>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>kiok.sso.group.mappings</code></td>
+<td><em>(empty)</em></td>
+<td><code>idpGroup:localGroup,idpGroup2:localGroup2</code>. Empty uses provider group names as they are. Once set the mapping is <strong>exhaustive</strong> — a group not named here is dropped, so creating a group at the provider cannot grant access on this cluster by itself.</td>
+</tr>
+<tr>
+<td><code>kiok.sso.allow.unmapped.groups</code></td>
+<td><code>false</code></td>
+<td>Whether an identity whose groups all map to nothing may still sign in. Off deliberately: such a session has no policies and is denied every action, so admitting it produces someone signed in who can do nothing.</td>
+</tr>
+<tr>
+<td><code>kiok.sso.federated.session.seconds</code></td>
+<td><code>3600</code></td>
+<td>Lifetime of a federated session. Bounds how long access outlives a revocation at the provider, which this cluster is not told about. A federated session gets no refresh token for the same reason.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="openid-connect">OpenID Connect</h3>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>kiok.sso.oidc.enabled</code></td>
+<td><code>false</code></td>
+<td>Whether the console offers an OIDC button and the callback route accepts a code.</td>
+</tr>
+<tr>
+<td><code>kiok.sso.oidc.issuer</code></td>
+<td><em>(empty)</em></td>
+<td>Issuer URL. Endpoints and the signing key set are read from its discovery document, so they are not configured individually.</td>
+</tr>
+<tr>
+<td><code>kiok.sso.oidc.client.id</code></td>
+<td><em>(empty)</em></td>
+<td>Client id registered at the provider.</td>
+</tr>
+<tr>
+<td><code>kiok.sso.oidc.client.secret</code></td>
+<td><em>(empty)</em></td>
+<td>Client secret. Redacted when the settings are read back through the API.</td>
+</tr>
+<tr>
+<td><code>kiok.sso.oidc.redirect.uri</code></td>
+<td><code>http://localhost:8080/api/v1/auth/sso/oidc/callback</code></td>
+<td>Must match the registered redirect URI exactly, and must be the address browsers reach — the load balancer's, not one master's.</td>
+</tr>
+<tr>
+<td><code>kiok.sso.oidc.scopes</code></td>
+<td><code>openid profile email</code></td>
+<td>Scopes requested. Deliberately excludes <code>groups</code>: it is not a standard scope, and a provider that does not define it rejects the whole authorization request with <code>invalid_scope</code>.</td>
+</tr>
+<tr>
+<td><code>kiok.sso.oidc.username.claim</code></td>
+<td><code>preferred_username</code></td>
+<td>ID-token claim used as the caller's name.</td>
+</tr>
+<tr>
+<td><code>kiok.sso.oidc.groups.claim</code></td>
+<td><code>groups</code></td>
+<td>ID-token claim carrying group membership.</td>
+</tr>
+<tr>
+<td><code>kiok.sso.oidc.audience</code></td>
+<td><em>(empty)</em></td>
+<td>Expected audience; empty falls back to the client id. A token issued for another application is refused even though it is genuine and correctly signed.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="saml-20">SAML 2.0</h3>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>kiok.sso.saml.enabled</code></td>
+<td><code>false</code></td>
+<td>Whether the console offers a SAML button and the ACS route accepts an assertion.</td>
+</tr>
+<tr>
+<td><code>kiok.sso.saml.idp.entity.id</code></td>
+<td><em>(empty)</em></td>
+<td>Provider's entity ID. Filled automatically when its metadata is imported from the console.</td>
+</tr>
+<tr>
+<td><code>kiok.sso.saml.idp.sso.url</code></td>
+<td><em>(empty)</em></td>
+<td>Provider's sign-on URL. Filled by metadata import.</td>
+</tr>
+<tr>
+<td><code>kiok.sso.saml.idp.certificate</code></td>
+<td><em>(empty)</em></td>
+<td>Base64 certificate every assertion signature is verified against. Filled by metadata import.</td>
+</tr>
+<tr>
+<td><code>kiok.sso.saml.sp.entity.id</code></td>
+<td><code>kiok</code></td>
+<td>This cluster's identity, as it appears in the SP metadata the provider imports.</td>
+</tr>
+<tr>
+<td><code>kiok.sso.saml.sp.acs.url</code></td>
+<td><code>http://localhost:8080/api/v1/auth/sso/saml/acs</code></td>
+<td>Assertion Consumer Service URL — again the address browsers reach.</td>
+</tr>
+<tr>
+<td><code>kiok.sso.saml.sp.private.key</code></td>
+<td><em>(empty)</em></td>
+<td>SP private key, for decrypting encrypted assertions and signing requests. Generated from the console; never returned by the API.</td>
+</tr>
+<tr>
+<td><code>kiok.sso.saml.sp.certificate</code></td>
+<td><em>(empty)</em></td>
+<td>SP certificate matching that key, published in the SP metadata.</td>
+</tr>
+<tr>
+<td><code>kiok.sso.saml.nameid.format</code></td>
+<td><em>(empty)</em></td>
+<td>Requested NameID format. Empty omits the request entirely and lets the provider issue what it is configured for — naming one breaks more integrations than it fixes.</td>
+</tr>
+<tr>
+<td><code>kiok.sso.saml.sign.requests</code></td>
+<td><code>false</code></td>
+<td>Sign authentication requests. Needs the SP keypair above; re-import the SP metadata at the provider afterwards.</td>
+</tr>
+<tr>
+<td><code>kiok.sso.saml.username.attribute</code></td>
+<td><code>uid</code></td>
+<td>Assertion attribute used as the caller's name; the NameID is the fallback.</td>
+</tr>
+<tr>
+<td><code>kiok.sso.saml.groups.attribute</code></td>
+<td><code>groups</code></td>
+<td>Assertion attribute carrying group membership.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="ldap-active-directory">LDAP / Active Directory</h3>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>kiok.sso.ldap.enabled</code></td>
+<td><code>false</code></td>
+<td>Whether directory credentials are accepted at <code>/api/v1/auth/sso/ldap/login</code> and at the ordinary login route.</td>
+</tr>
+<tr>
+<td><code>kiok.sso.ldap.url</code></td>
+<td><code>ldap://ldap.example.com:389</code></td>
+<td>Directory URL. Use <code>ldaps://</code> or enable StartTLS below — otherwise the bind password crosses the network in the clear.</td>
+</tr>
+<tr>
+<td><code>kiok.sso.ldap.bind.dn</code></td>
+<td><em>(empty)</em></td>
+<td>Service account that searches for user entries. Authentication is search <strong>then</strong> bind: a user's DN cannot be constructed, since Active Directory puts people under <code>CN=John Doe,OU=Staff,…</code> where neither component is the login name.</td>
+</tr>
+<tr>
+<td><code>kiok.sso.ldap.bind.password</code></td>
+<td><em>(empty)</em></td>
+<td>Service account password. Redacted when read back through the API.</td>
+</tr>
+<tr>
+<td><code>kiok.sso.ldap.user.base.dn</code></td>
+<td><em>(empty)</em></td>
+<td>Subtree searched for user entries.</td>
+</tr>
+<tr>
+<td><code>kiok.sso.ldap.user.filter</code></td>
+<td><code>(uid={0})</code></td>
+<td><code>{0}</code> is the login name, escaped per RFC 4515 before substitution. Active Directory usually wants <code>(sAMAccountName={0})</code>.</td>
+</tr>
+<tr>
+<td><code>kiok.sso.ldap.group.base.dn</code></td>
+<td><em>(empty)</em></td>
+<td>Subtree searched for groups.</td>
+</tr>
+<tr>
+<td><code>kiok.sso.ldap.group.filter</code></td>
+<td><code>(member={0})</code></td>
+<td><code>{0}</code> is the user's DN. Membership is read from this search <strong>and</strong> from the user's <code>memberOf</code>, because directories disagree about which side records it.</td>
+</tr>
+<tr>
+<td><code>kiok.sso.ldap.group.name.attribute</code></td>
+<td><code>cn</code></td>
+<td>Attribute taken as the group's name before mapping.</td>
+</tr>
+<tr>
+<td><code>kiok.sso.ldap.starttls</code></td>
+<td><code>false</code></td>
+<td>Upgrade a plain <code>ldap://</code> connection with StartTLS.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="metadata-dags-runs-schedules">Metadata (DAGs, runs, schedules)</h2>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>kiok.metadata.rocksdb.path</code></td>
+<td><code>${kiok.base.data.dir}/metadata</code></td>
+<td>RocksDB directory storing DAG definitions, run history, task states, and schedules. Persistent.</td>
+</tr>
+<tr>
+<td><code>kiok.metadata.kms.key.id</code></td>
+<td><code>metadata-encryption</code></td>
+<td>KMS key id used to envelope-encrypt the metadata store at rest. Effective when KMS is enabled.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="connections-git-creds-s3-creds-etc">Connections (git creds, S3 creds, etc.)</h2>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>kiok.connection.rocksdb.path</code></td>
+<td><code>${kiok.base.data.dir}/connections</code></td>
+<td>RocksDB directory for the connection store (named git/S3 credentials referenced by DAGs/operators by id). Persistent; contents are KMS-encrypted.</td>
+</tr>
+<tr>
+<td><code>kiok.connection.kms.key.id</code></td>
+<td><code>connection-encryption</code></td>
+<td>KMS key id used to envelope-encrypt the connection store at rest.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="rpc-timeouts">RPC Timeouts</h2>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>kiok.master.rpc.timeout.ms</code></td>
+<td><code>30000</code></td>
+<td>Default timeout (ms) for master-level RPCs.</td>
+</tr>
+<tr>
+<td><code>kiok.internal.rpc.timeout.ms</code></td>
+<td><code>10000</code></td>
+<td>Timeout (ms) for each internal node-to-node NIO request/response (state fetches, run assignments, metrics, leader pushes). Raise on slow/loaded networks.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="worker-health-check">Worker Health Check</h2>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>kiok.worker.health.check.interval.ms</code></td>
+<td><code>10000</code></td>
+<td>Interval (ms) at which worker health/liveness is probed.</td>
+</tr>
+<tr>
+<td><code>kiok.worker.health.check.timeout.ms</code></td>
+<td><code>5000</code></td>
+<td>Per-probe timeout (ms) before a health check counts as a failure.</td>
+</tr>
+<tr>
+<td><code>kiok.worker.health.max.consecutive.failures</code></td>
+<td><code>3</code></td>
+<td>Consecutive failed health checks after which a worker is treated as unhealthy/dead and its work can be reassigned.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="scheduler">Scheduler</h2>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>kiok.scheduler.tick.interval.ms</code></td>
+<td><code>1000</code></td>
+<td>Scheduler-loop tick interval (ms): how often pending schedules are evaluated and the run driver advances state. Lower is snappier but uses more CPU.</td>
+</tr>
+<tr>
+<td><code>kiok.scheduler.catchup.max.runs</code></td>
+<td><code>24</code></td>
+<td>Upper bound on how many runs a single catch-up may create for one DAG after an outage. Only applies to DAGs with <code>catchup: true</code>. When the gap is larger, the <strong>most recent</strong> intervals are run and the older ones are dropped with a <code>WARN</code> naming the range &mdash; releasing an unbounded backlog at once is an outage of its own. See <a href="../scheduler/#catchup-recovering-intervals-missed-during-an-outage">Scheduler &amp; Triggers</a>.</td>
+</tr>
+<tr>
+<td><code>kiok.cluster.maintenance.retry.after.seconds</code></td>
+<td><code>30</code></td>
+<td>How long a client is told to wait (<code>Retry-After</code>, seconds) before retrying a run trigger that was refused because the cluster is in maintenance mode. The window itself is a runtime switch stored in the replicated metadata store, not a property &mdash; toggle it from <strong>Topology</strong> in the admin UI or <code>POST /api/v1/admin/maintenance</code>. While it is on the scheduler creates no runs, pending runs are not dispatched, git sync does not register DAGs, and manual triggers are refused; runs already executing are not killed and cancel stays available. See <a href="../cluster-maintenance/">Cluster Maintenance Mode</a>.</td>
+</tr>
+<tr>
+<td><code>kiok.scheduler.max.global.concurrency</code></td>
+<td><code>100</code></td>
+<td>Upper bound on globally concurrent task assignments cluster-wide, independent of per-worker slots.</td>
+</tr>
+<tr>
+<td><code>kiok.scheduler.default.task.timeout.ms</code></td>
+<td><code>1800000</code></td>
+<td>Default per-task execution timeout (ms; 30 min) applied when a DAG/task sets no timeout of its own.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="git-sync">Git Sync</h2>
+<p>When enabled, the leader periodically pulls DAG repositories so DAG definitions can be managed in git.</p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>kiok.gitsync.enabled</code></td>
+<td><code>false</code></td>
+<td>When <code>true</code>, the leader runs the git-sync loop pulling DAG repositories. When <code>false</code> nothing is pulled, <strong>Sync now</strong> (<code>POST /api/v1/admin/gitsync/sync</code>) is refused with <code>409</code>, and repositories can still be registered. See <a href="../git-sync/#turning-it-on">Git Sync</a>.</td>
+</tr>
+<tr>
+<td><code>kiok.gitsync.interval.ms</code></td>
+<td><code>60000</code></td>
+<td>Interval (ms) between git pulls when git sync is enabled.</td>
+</tr>
+<tr>
+<td><code>kiok.gitsync.repos</code></td>
+<td><em>(empty)</em></td>
+<td><strong>Optional, read once.</strong> Seeds the repository list when a leader finds none stored; afterwards repositories are managed in the admin UI / API and this value is ignored. Comma-separated entries <code>&lt;name&gt;|&lt;url&gt;|&lt;ref&gt;|&lt;subpath&gt;|&lt;credentialConnectionId&gt;</code> (only name and url required; <code>ref</code> may be <code>tag:&lt;name&gt;</code>). Without a credential connection id, a connection named <code>&lt;name&gt;</code> is used if it exists. See <a href="../git-sync/#seeding-from-kiokproperties">Git Sync</a>.</td>
+</tr>
+<tr>
+<td><code>kiok.gitsync.checkout.dir</code></td>
+<td><code>${kiok.base.data.dir}/gitsync</code></td>
+<td>Local directory where synced repositories are checked out.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="job-logs">Job Logs</h2>
+<p>Per-task logs buffer on the worker and leader, then optionally archive to S3.</p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>kiok.joblog.temp.rocksdb.path</code></td>
+<td><code>${kiok.base.data.dir}/joblog-temp</code></td>
+<td>RocksDB temp directory on the leader where per-task log bytes buffer before being flushed to S3.</td>
+</tr>
+<tr>
+<td><code>kiok.joblog.flush.interval.ms</code></td>
+<td><code>10000</code></td>
+<td>Interval (ms) at which the leader flushes buffered log parts to S3 via multipart upload (a final flush also occurs on task completion).</td>
+</tr>
+<tr>
+<td><code>kiok.joblog.s3.endpoint</code></td>
+<td><em>(blank)</em></td>
+<td><strong>Optional.</strong> S3 endpoint for archived logs. Leave blank to disable S3 archival.</td>
+</tr>
+<tr>
+<td><code>kiok.joblog.s3.region</code></td>
+<td><code>us-east-1</code></td>
+<td><strong>Optional.</strong> S3 region for archived logs.</td>
+</tr>
+<tr>
+<td><code>kiok.joblog.s3.bucket</code></td>
+<td><em>(blank)</em></td>
+<td><strong>Optional.</strong> S3 bucket for archived logs (the shipped file's commented example is <code>kiok-joblogs</code>). Blank disables S3 archival.</td>
+</tr>
+<tr>
+<td><code>kiok.joblog.s3.prefix</code></td>
+<td><code>joblogs</code></td>
+<td>Key prefix (folder) under the bucket where job logs are written.</td>
+</tr>
+<tr>
+<td><code>kiok.joblog.s3.path.style</code></td>
+<td><code>false</code></td>
+<td><strong>Optional.</strong> Use path-style addressing for non-AWS / MinIO-style endpoints.</td>
+</tr>
+<tr>
+<td><code>kiok.joblog.s3.access.key</code></td>
+<td><em>(blank)</em></td>
+<td><strong>Optional.</strong> S3 access key for log archival.</td>
+</tr>
+<tr>
+<td><code>kiok.joblog.s3.secret.key</code></td>
+<td><em>(blank)</em></td>
+<td><strong>Optional.</strong> S3 secret key for log archival.</td>
+</tr>
+<tr>
+<td><code>kiok.joblog.worker.batch.bytes</code></td>
+<td><code>65536</code></td>
+<td>Worker-side max in-flight log bytes (64 KiB) accumulated for a task before force-pushing to the leader.</td>
+</tr>
+<tr>
+<td><code>kiok.joblog.worker.batch.interval.ms</code></td>
+<td><code>2000</code></td>
+<td>Worker-side max time (ms) to hold buffered task log bytes before pushing to the leader even if the byte threshold is not met.</td>
+</tr>
+<tr>
+<td><code>kiok.joblog.kms.key.id</code></td>
+<td><code>joblog-encryption</code></td>
+<td>KMS key id used to envelope-encrypt archived job logs at rest in S3.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="backup">Backup</h2>
+<p>Backup of metadata/KMS/IAM/connection/job-log state to S3 — on demand or on a cron schedule (see <a href="../backup/">Backup &amp; Restore</a>) — to the job-log S3 target under a separate prefix, or to a stored S3 connection.</p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>kiok.backup.enabled</code></td>
+<td><code>false</code></td>
+<td>Initial default only — the live on/off toggle is persisted in the metadata store and changed at runtime from the admin UI, not by editing this file.</td>
+</tr>
+<tr>
+<td><code>kiok.backup.s3.prefix</code></td>
+<td><code>backups</code></td>
+<td>Key prefix (folder) under the shared bucket where backup objects are written.</td>
+</tr>
+<tr>
+<td><code>kiok.backup.kms.key.id</code></td>
+<td><code>backup-encryption</code></td>
+<td>KMS key id used to envelope-encrypt the backed-up stores at rest. The keystore itself (<code>kms.bin</code>) is sealed with the master key, so a backup restores onto a new cluster with the same <code>KIOK_MASTER_KEY</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>The schedule, the S3 target and <a href="../backup/#retention">retention</a> (keep the newest <em>N</em> / delete older than <em>D</em> days, both <code>0</code> = no limit by default) have no keys here: they are set on the Backup &amp; Restore page and stored in the replicated metadata store.</p>
+<h2 id="logging">Logging</h2>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>kiok.log.path</code></td>
+<td><code>${user.dir}/logs</code></td>
+<td>Directory for log output. Also read directly as a <code>-Dkiok.log.path</code> system property when configuring logging.</td>
+</tr>
+<tr>
+<td><code>kiok.log.file.name</code></td>
+<td><code>kiok.log</code></td>
+<td>Application log file name; must match what <code>logback.xml</code> expects.</td>
+</tr>
+<tr>
+<td><code>kiok.log.output.name</code></td>
+<td><em>(unset)</em></td>
+<td><strong>Optional.</strong> Per-role log file base name (e.g. <code>master</code> vs <code>worker</code>) so co-located processes write to distinct files.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="admin">Admin</h2>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>kiok.admin.token.access.expiry.ms</code></td>
+<td><code>900000</code></td>
+<td>Lifetime (ms; 15 min) of issued JWT access tokens for the admin API. Shorter is more secure but refreshes more often.</td>
+</tr>
+<tr>
+<td><code>kiok.admin.token.refresh.expiry.ms</code></td>
+<td><code>86400000</code></td>
+<td>Lifetime (ms; 24 h) of issued JWT refresh tokens — how long a session can be silently renewed before re-login.</td>
+</tr>
+<tr>
+<td><code>kiok.admin.http.max.content.size.bytes</code></td>
+<td><code>10485760</code></td>
+<td>Maximum admin HTTP request body size (10 MiB). Raise to upload large DAG bundles via HTTP.</td>
+</tr>
+<tr>
+<td><code>kiok.admin.forward.timeout.ms</code></td>
+<td><code>30000</code></td>
+<td>Per-request HTTP timeout (ms) when a follower master transparently forwards a write to the current leader. Must comfortably exceed the leader's processing time.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="metrics-collector">Metrics Collector</h2>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>kiok.metrics.collect.interval.seconds</code></td>
+<td><code>10</code></td>
+<td>Period (seconds) at which the master snapshots local + remote node metrics over the internal protocol.</td>
+</tr>
+<tr>
+<td><code>kiok.metrics.retention.seconds</code></td>
+<td><code>3600</code></td>
+<td>Retention window (seconds; 1 h) for the in-memory sliding metrics history. Larger keeps more history at more memory.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="s3-multipart">S3 Multipart</h2>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>kiok.s3.multipart.part.size.bytes</code></td>
+<td><code>8388608</code></td>
+<td>Part size (bytes; 8 MiB) for S3 multipart uploads used by both job-log archival and backups. Must be ≥ 5 MiB (S3's minimum); smaller values are rejected by S3.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="task-http-runner">Task: HTTP runner</h2>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>kiok.task.http.connect.timeout.ms</code></td>
+<td><code>10000</code></td>
+<td>TCP connect timeout (ms) for the HTTP task runner. Bounds only connection establishment; the overall request is still bounded by the DAG/task execution timeout.</td>
+</tr>
+<tr>
+<td><code>kiok.task.ssl.trust.store</code></td>
+<td><em>(empty)</em></td>
+<td>Worker-wide trust store (PEM / JKS / PKCS12) for HTTPS <code>trino</code>, <code>ontul</code>, <code>livy</code> and <code>http</code> tasks, so tasks need no <code>&lt;prefix&gt;.ssl.trustStore</code>. Trusted in addition to the JVM's default CAs; host names are still verified; a task's own <code>ssl.*</code> keys override it. Read on the workers. Env <code>KIOK_TASK_SSL_TRUST_STORE</code>.</td>
+</tr>
+<tr>
+<td><code>kiok.task.ssl.trust.store.password</code></td>
+<td><em>(empty)</em></td>
+<td>Password of a JKS / PKCS12 default trust store. Env <code>KIOK_TASK_SSL_TRUST_STORE_PASSWORD</code>.</td>
+</tr>
+<tr>
+<td><code>kiok.task.ssl.trust.store.type</code></td>
+<td><em>(empty = detect)</em></td>
+<td><code>PEM</code> / <code>JKS</code> / <code>PKCS12</code>.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="python-shell-python-task-execution">Python (shell + python task execution)</h2>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>kiok.python.path</code></td>
+<td><code>python3</code></td>
+<td>Path to the Python interpreter used to run python tasks and compile python DAGs. May be a bare command on <code>PATH</code> or an absolute path.</td>
+</tr>
+<tr>
+<td><code>kiok.python.lib.dir</code></td>
+<td><code>lib/python</code></td>
+<td>Directory containing the bundled Python SDK used when compiling python DAGs to a DagSpec.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="client-sdk-properties-kiokuser">Client / SDK properties (<code>kiok.user.*</code>)</h2>
+<p>These carry the caller's credentials/identity and are supplied by <strong>clients</strong> — the Java SDK, Python SDK, and <code>submit.sh</code> — at submit time via <code>-D</code> system properties or environment variables. They are <strong>not</strong> read from the server-side <code>kiok.properties</code> and are listed here for reference only. All are <strong>optional</strong> (supply whichever your authentication method requires).</p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>kiok.user.accessKey</code></td>
+<td><em>(unset)</em></td>
+<td><strong>Optional.</strong> Client access key for access-key/secret-key authentication.</td>
+</tr>
+<tr>
+<td><code>kiok.user.secretKey</code></td>
+<td><em>(unset)</em></td>
+<td><strong>Optional.</strong> Client secret key paired with the access key.</td>
+</tr>
+<tr>
+<td><code>kiok.user.token</code></td>
+<td><em>(unset)</em></td>
+<td><strong>Optional.</strong> Client JWT bearer token.</td>
+</tr>
+<tr>
+<td><code>kiok.user.stsToken</code></td>
+<td><em>(unset)</em></td>
+<td><strong>Optional.</strong> Client STS / session token.</td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      &copy; <script>document.write(new Date().getFullYear())</script> Cloud Chef Labs, Inc. All rights reserved. <a href="mailto:admin@cloudchef-labs.com">admin@cloudchef-labs.com</a>
+
+    </div>
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "toc.integrate", "navigation.top", "search.suggest", "search.highlight", "content.tabs.link", "content.code.annotation", "content.code.copy", "header.autohide"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"default": "1.1.0", "provider": "mike"}}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+    
+  </body>
+</html>

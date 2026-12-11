@@ -790,6 +790,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#paging-in-the-other-lists" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Paging in the other lists
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#execution-detail" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1880,10 +1891,11 @@ may operate: every DAG for an administrator, otherwise only DAGs that user regis
 <li><strong>Graph</strong> — the task dependency graph (zoom in / out and fit-view controls), and a table of tasks with
   type and dependencies.</li>
 <li><strong>Source</strong> — the original source (read-only), the compiled DAG spec, and each task's script or config.</li>
-<li><strong>Runs</strong> — the newest 50 runs of this DAG, loaded in one request (<code>GET /api/v1/runs?dag=&lt;id&gt;</code>):
-  a <strong>Run history</strong> chart (one point per run at its start time, coloured by outcome, the line showing the
-  duration trend — click a point to open that run) and a table (Run, Trigger, State, Started, Duration;
-  10 per page). While a run of this DAG is still going the tab refreshes itself every 3 seconds.</li>
+<li><strong>Runs</strong> — a <strong>Run history</strong> chart of the newest 50 runs (one point per run at its start time, coloured
+  by outcome, the line showing the duration trend — click a point to open that run) and a table of <strong>every</strong>
+  run of this DAG (Run, Trigger, State, Started, Duration), 10 per page. The table asks the server for one
+  page at a time, so older runs are reached with the pager. While a run of this DAG is still going the tab
+  refreshes itself every 3 seconds.</li>
 <li><strong>Trigger run</strong> — opens a dialog for optional <strong>arguments</strong>, one <code>name=value</code> per line. A line without
   <code>=</code> is refused in the dialog; a name that is not <code>[A-Za-z_][A-Za-z0-9_]*</code> is refused by the server.
   A shell or python task reads each argument as <code>KIOK_ARG_&lt;NAME&gt;</code> (see
@@ -1892,14 +1904,27 @@ may operate: every DAG for an administrator, otherwise only DAGs that user regis
   in the dialog.</li>
 </ul>
 <h2 id="executions">Executions</h2>
-<p>The newest 120 runs across every DAG you may read, newest first, in one request.</p>
+<p>Every run of every DAG you may read, newest first, 20 per page. The page asks the server for one page at a
+time; the pager shows the total (<code>1–20 of 3187</code>), so nothing is cut off. (Before 1.1.0 the page held only
+the newest 120 runs.)</p>
 <ul>
-<li><strong>Search</strong> — over run id, DAG, state and trigger (e.g. <code>FAILED</code>).</li>
-<li><strong>Table</strong> — Run, DAG, Trigger (<code>manual</code>, <code>scheduled</code>, <code>catchup</code>), State, Started, Finished, Elapsed;
-  20 per page.</li>
-<li><strong>Refresh</strong> — reloads the list. While any listed run is still going the page refreshes itself every
+<li><strong>Search</strong> — part of the run id. A run id begins with its DAG id, so a DAG id finds that DAG's runs.</li>
+<li><strong>State</strong> — a filter next to the search: <code>PENDING</code>, <code>RUNNING</code>, <code>SUCCESS</code>, <code>FAILED</code>, <code>SKIPPED</code>, <code>CANCELLED</code>.
+  A new search or filter starts at the first page.</li>
+<li><strong>Table</strong> — Run, DAG, Trigger (<code>manual</code>, <code>scheduled</code>, <code>catchup</code>), State, Started, Finished, Elapsed.</li>
+<li><strong>Refresh</strong> — reloads the page shown. While a run on it is still going it refreshes itself every
   4 seconds, so a run turns <code>SUCCESS</code> / <code>FAILED</code> without a reload.</li>
 </ul>
+<p>The same list over REST: <code>GET /api/v1/runs?offset=0&amp;limit=20</code> answers
+<code>{"runs": [...], "total": n, "offset": 0, "limit": 20}</code> (limit at most 200), optionally with <code>q=</code> (part of
+the run id), <code>state=</code> and <code>dag=&lt;id&gt;</code>. The total counts only runs of DAGs the caller may read. Without
+<code>offset</code> the endpoint answers as before: an array of the newest <code>limit</code> runs (default 120).</p>
+<h2 id="paging-in-the-other-lists">Paging in the other lists</h2>
+<p>Lists that can grow are paged, with a search box where one helps: <strong>Schedules</strong> (20 per page),
+<strong>Connections</strong>, <strong>Bundles</strong>, <strong>Git Sync</strong> repositories, <strong>IAM</strong> users, groups and STS sessions, <strong>KMS</strong>
+keys (15 per page), IAM policies (8 per page) and a run's <strong>Job List</strong> (25 tasks per page, searched by
+task id, state or worker). Searching starts at the first page; removing the last row of the last page
+shows the page before it.</p>
 <h2 id="execution-detail">Execution detail</h2>
 <ul>
 <li><strong>Header</strong> — the run id, a link to its DAG, the state badge, and <strong>Cancel run</strong> while it runs (it asks
@@ -1988,8 +2013,9 @@ metadata</strong>, <strong>Generate an SP keypair</strong>, and paste the provid
 metadata</strong> (entity ID, sign-on URL and certificate are filled from it). See <a href="../sso/">Single Sign-On</a>.</p>
 <h3 id="connections">Connections</h3>
 <p>The list (secrets as <code>***</code>), <strong>Edit</strong> (fills the form; <code>key=***</code> keeps a secret, <code>key=</code> removes a key) and
-<strong>Delete</strong> (browser confirmation). The form: id (no <code>.</code>, <code>}</code>, <code>/</code>, <code>\</code> or whitespace), type (<code>s3</code>, <code>git</code>,
-<code>secret</code>, <code>jdbc</code>, <code>kafka</code>, <code>generic</code>), description, <code>key=value</code> properties. See <a href="../connections/">Connections</a>.</p>
+<strong>Delete</strong> (browser confirmation). The form: name (no <code>.</code>, <code>}</code>, <code>/</code>, <code>\</code> or whitespace; unique — a stored
+name is changed through <strong>Edit</strong>), masking (<code>generic</code> or <code>secret</code>), description, <code>key=value</code> properties (a key once
+per connection). The page lists the key names whose values are shown as <code>***</code>. See <a href="../connections/">Connections</a>.</p>
 <h3 id="git-sync">Git Sync</h3>
 <p><strong>Sync now</strong>, <strong>Add repository</strong> (name, subpath, URL, <strong>Ref type</strong> branch / tag, branch or tag name, and a
 credential connection for a private repository; <strong>Cancel</strong> closes the form). Each repository shows its

@@ -1777,14 +1777,14 @@
 <h1 id="connections">Connections</h1>
 <p>A <strong>connection</strong> is a named, encrypted bag of credentials and endpoint settings. Connections keep secrets out of DAG definitions, git-sync configuration, and the backup configuration — so a DAG file stays safe to commit to a public repository.</p>
 <h2 id="what-connections-hold">What connections hold</h2>
-<p>Each connection has an id, a type label, and a set of key/value properties. Typical uses:</p>
+<p>Each connection has a name (its id) and a set of key/value properties. Typical uses:</p>
 <ul>
 <li><strong>Git credentials</strong> — an SSH <code>privateKey</code>, or <code>username</code> + <code>password</code>/token, for a private repository synced by <a href="../git-sync/">Git Sync</a>.</li>
 <li><strong>S3 credentials</strong> — <code>endpoint</code>, <code>region</code>, <code>bucket</code>, <code>accessKey</code>, <code>secretKey</code>, <code>pathStyle</code> — for a <a href="../backup/">Backup &amp; Restore</a> destination.</li>
 <li><strong>Database / API credentials</strong> — anything a task needs to reach an external system.</li>
 </ul>
 <h2 id="registering-a-connection">Registering a connection</h2>
-<p>Open <strong>Settings → Connections</strong> in the admin UI and fill in <strong>Add / update connection</strong>:</p>
+<p>Open <strong>Settings → Connections</strong> in the admin UI and fill in <strong>Add connection</strong>:</p>
 <table>
 <thead>
 <tr>
@@ -1798,8 +1798,8 @@
 <td>Unique id you reference from DAGs (e.g. <code>analytics_db</code>). It may not contain <code>.</code>, <code>}</code>, <code>/</code>, <code>\</code> or whitespace — a reference <code>${conn.&lt;id&gt;.&lt;key&gt;}</code> could not name it</td>
 </tr>
 <tr>
-<td>Type</td>
-<td>A label — <code>s3</code> / <code>git</code> / <code>secret</code> / <code>jdbc</code> / <code>kafka</code> / <code>generic</code>. It changes nothing except masking: every value of a <code>secret</code> connection is masked</td>
+<td>Masking</td>
+<td><code>generic</code> (the default) or <code>secret</code>. <code>generic</code> masks the values whose key looks like a secret (see below); <code>secret</code> masks every value of the connection</td>
 </tr>
 <tr>
 <td>Description</td>
@@ -1807,7 +1807,7 @@
 </tr>
 <tr>
 <td>Properties</td>
-<td>One <code>key=value</code> per line</td>
+<td>One <code>key=value</code> per line. A key may appear once in a connection</td>
 </tr>
 </tbody>
 </table>
@@ -1817,9 +1817,22 @@
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>username=reporter
 <a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>password=p4ssw0rd-...
 </code></pre></div>
-<p><strong>Example — a standalone secret</strong> <code>api_token</code> (type <code>secret</code>) — give it a single property named <code>value</code>:</p>
+<p><strong>Example — a standalone secret</strong> <code>api_token</code> — choose <code>secret</code> and give it a single property named <code>value</code>:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>value=ghp_xxxxxxxxxxxxxxxx
 </code></pre></div>
+<p>Two things are checked when a connection is saved:</p>
+<ul>
+<li><strong>The name is unique.</strong> Adding a name that already exists is refused — change a stored connection with <strong>Edit</strong> on its row.</li>
+<li><strong>A key is unique within its connection.</strong> The same key on two lines is refused instead of the last line silently winning.</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Upgrading from 1.0.0</p>
+<p>The type used to be a list (<code>s3</code>, <code>git</code>, <code>secret</code>, <code>jdbc</code>, <code>kafka</code>, <code>generic</code>). Only <code>secret</code> ever changed
+anything — the others were labels — so the list is now <code>generic</code> / <code>secret</code>. Stored connections keep the label
+they have and behave as before, and DAG references (<code>${conn.&lt;id&gt;.&lt;key&gt;}</code>, <code>${secret.&lt;name&gt;}</code>) are unchanged.
+The API still accepts a <code>type</code> field and treats a missing one as <code>generic</code>. <code>POST /api/v1/connections</code> on a
+stored name still merges into it; add <code>?create=true</code> to have an existing name refused with 409.</p>
+</div>
 <p>Connections are stored in a dedicated <strong>KMS-encrypted RocksDB store</strong> on the leader and synchronised to followers and workers. The leader's copy is authoritative: a connection deleted on the leader is deleted on every follower too (snapshots used to only add, so a deleted connection — credentials included — stayed on the followers and came back if one became leader).</p>
 <h3 id="what-the-list-shows">What the list shows</h3>
 <p>Secret values never leave the master: any property whose key contains <code>secret</code>, <code>password</code>, <code>passwd</code>,

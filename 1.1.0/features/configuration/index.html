@@ -2189,6 +2189,11 @@
 <td>I/O worker threads for each node's internal NIO server (used by both master and worker), sizing the event-loop pool handling node-to-node RPC.</td>
 </tr>
 <tr>
+<td><code>kiok.internal.nio.max.frame.bytes</code></td>
+<td><code>67108864</code></td>
+<td>The largest message (frame) a node sends or accepts on its internal port, in bytes. A peer that announces a longer one, or bytes that are not the protocol at all, only has its own connection closed, with a <code>WARN</code>. Raise it only if a <code>WARN</code> or an error names this key for a real message; use the same value on every node. New in 1.1.0. See <a href="../network/#what-reaches-the-internal-ports">Network</a>.</td>
+</tr>
+<tr>
 <td><code>kiok.protocol.internal.connect.timeout.seconds</code></td>
 <td><code>10</code></td>
 <td>Limit (seconds) for opening an internal connection to another node. Raise it on a slow or lossy network. Before 1.1.0 it could only be set as a JVM system property of the same name; that still works and wins over the file.</td>

@@ -1381,6 +1381,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Internal protocol">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-reaches-the-internal-ports" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What reaches the internal ports
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1696,6 +1713,16 @@
 <li>Optionally <strong>KMS-encrypted</strong> end to end (<code>kiok.kms.encrypt.internal.protocol</code>), so cluster traffic is protected on untrusted networks.</li>
 <li>Separated from the admin port so cluster coordination never contends with API or UI traffic.</li>
 </ul>
+<h3 id="what-reaches-the-internal-ports">What reaches the internal ports</h3>
+<p>The internal ports are for the cluster's own nodes. They carry no login of their own, so keep them reachable <strong>only from the other kiok nodes</strong> (firewall or security group), and do not point health probes, load balancers or browsers at them — use the admin port's <code>/healthz</code> and <code>/readyz</code> for that.</p>
+<p>A node protects itself from bytes that are not the protocol. Each message announces its length first; a length shorter than a message header or longer than <code>kiok.internal.nio.max.frame.bytes</code> (default 64 MiB) closes that one connection and writes a <code>WARN</code> naming the sender and the length:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>WARN  InternalNioServer - Closing internal connection from /10.0.0.9:51234: invalid frame length 1195725856 (allowed 11..67108864 bytes; not the kiok internal protocol, or kiok.internal.nio.max.frame.bytes is too small)
+</code></pre></div>
+<p>Nothing else is affected: the other connections, the node and the cluster keep working. <code>1195725856</code> is what an HTTP request looks like when read as a length (<code>GET</code>), the usual sign of a probe or a browser aimed at the internal port. A Master's <code>/readyz</code> also answers <code>503</code> if its internal server is ever not running.</p>
+<div class="admonition warning">
+<p class="admonition-title">Upgrade from 1.0.0</p>
+<p>Before 1.1.0 a single HTTP request to an internal port (for example <code>curl http://&lt;node&gt;:19999/</code>) made the node try to allocate about 1.1 GB, and the resulting <code>OutOfMemoryError</code> stopped the thread that serves the internal port while the process stayed up and registered. Other nodes then timed out connecting to it and requests such as registering a DAG hung. If a <code>.out</code> log of a 1.0.0 node shows <code>Exception in thread "internal-nio-server" java.lang.OutOfMemoryError</code>, restart that node and upgrade.</p>
+</div>
 <h2 id="tunables">Tunables</h2>
 <p>RPC timeouts (<code>kiok.master.rpc.timeout.ms</code>, <code>kiok.internal.rpc.timeout.ms</code>) and Worker health-check intervals (<code>kiok.worker.health.*</code>) are configurable for throughput- or latency-sensitive deployments.</p>
 

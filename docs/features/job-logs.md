@@ -21,6 +21,8 @@ Configure the S3 destination with `kiok.joblog.s3.*` (endpoint, region, bucket, 
 
 A log read checks the leader RocksDB store first; if the buffer is empty **and** S3 archival is on, it falls back to the S3 archive. So a completed task whose RocksDB buffer was dropped after archival is still served transparently — the UI and CLI never need to know which tier holds the bytes.
 
+A log can be read through any Master. A follower Master holds a task's log only once it is in the S3 archive, so when it has none — no S3 archival configured, or the first flush has not happened yet — it asks the leader and answers with the leader's copy. Before 1.1.0 a follower answered an empty log in that case, so a console opened on a follower showed nothing for a task that had output.
+
 ## Durability
 
 In the default no-S3 configuration, job logs live only in the leader's RocksDB. To protect them against a leader disk loss, enable [Backup &amp; Restore](backup.md) — job logs are one of the backed-up stores, so a restore brings completed-run logs back along with the rest of cluster state.

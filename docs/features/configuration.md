@@ -76,6 +76,7 @@ ZooKeeper backs master leader election, the node registry, the cluster-ready fla
 | Property | Default | Description |
 |---|---|---|
 | `kiok.internal.nio.worker.threads` | `4` | I/O worker threads for each node's internal NIO server (used by both master and worker), sizing the event-loop pool handling node-to-node RPC. |
+| `kiok.internal.nio.max.frame.bytes` | `67108864` | The largest message (frame) a node sends or accepts on its internal port, in bytes. A peer that announces a longer one, or bytes that are not the protocol at all, only has its own connection closed, with a `WARN`. Raise it only if a `WARN` or an error names this key for a real message; use the same value on every node. New in 1.1.0. See [Network](network.md#what-reaches-the-internal-ports). |
 | `kiok.protocol.internal.connect.timeout.seconds` | `10` | Limit (seconds) for opening an internal connection to another node. Raise it on a slow or lossy network. Before 1.1.0 it could only be set as a JVM system property of the same name; that still works and wins over the file. |
 | `kiok.protocol.internal.write.timeout.seconds` | `10` | Limit (seconds) for writing one request or response to another node over the internal protocol. Same note as above. |
 

@@ -16,7 +16,20 @@ All inter-node traffic — leader state fan-out, run assignment, task status, an
 
 ### What reaches the internal ports
 
-The internal ports are for the cluster's own nodes. They carry no login of their own, so keep them reachable **only from the other kiok nodes** (firewall or security group), and do not point health probes, load balancers or browsers at them — use the admin port's `/healthz` and `/readyz` for that.
+The internal ports are for the cluster's own nodes. Keep them reachable **only from the other kiok nodes** (firewall or security group), and do not point health probes, load balancers or browsers at them — use the admin port's `/healthz` and `/readyz` for that.
+
+**Who a node listens to.** With internal encryption on (`kiok.kms.enabled` and `kiok.kms.encrypt.internal.protocol`, both `true` by default), every node encrypts what it sends with the cluster's internal-protocol key, and from 1.1.0 every node **acts only on requests that arrive encrypted with that key**. A request that is not, or that cannot be decrypted, is answered with an error, its connection is closed, and the node logs:
+
+```text
+WARN  InternalNioServer - Refused DAG_RUN_ASSIGN from /10.0.0.9:51234: not encrypted with this cluster's internal-protocol key
+```
+
+Nothing is run or changed for it. A few requests are answered without the key because they have to be: health and readiness checks, the KMS key exchange (the keystore it carries is sealed with the master key), requests that only read state (their answers are encrypted) and the git sync trigger. A captured, encrypted request can still be sent again — one more reason to keep the ports closed to everything but the nodes.
+
+If internal encryption is turned off, nothing on the internal port tells a node of the cluster from anyone else: a node then accepts every request, including the ones that run tasks or replace users, and says so in a `WARN` at startup. Leave it on.
+
+!!! warning "Before 1.1.0"
+    A 1.0.0 node handles a request that is simply not encrypted like any other, even with internal encryption on. Anyone who can reach an internal port can have a Worker run commands as the account kiok runs under, or replace the users on a Master, without any key. On 1.0.0 the only protection is the network: close the internal ports to everything but the kiok nodes, and upgrade.
 
 A node protects itself from bytes that are not the protocol. Each message announces its length first; a length shorter than a message header or longer than `kiok.internal.nio.max.frame.bytes` (default 64 MiB) closes that one connection and writes a `WARN` naming the sender and the length:
 

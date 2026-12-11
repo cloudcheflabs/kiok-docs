@@ -60,11 +60,20 @@ master that signed it in. A session lasts `kiok.sso.federated.session.seconds`
 (default 3600); after that the name resolves to nothing until the caller signs in
 again.
 
-!!! note "A local account of the same name wins"
-    If a stored user and a federated identity share a name, the stored account's
-    policies apply. Creating a local user is a deliberate act by an administrator, so
-    it is the more specific statement of intent — and resolving the other way round
-    would let whoever controls the directory decide what a local account can do.
+!!! warning "A name that is also a local account cannot sign in through a provider"
+    If the name a provider vouches for (OIDC, SAML or LDAP) is also the name of a local
+    account — compared without case, so `Admin` collides with `admin` — the sign-in is
+    **refused**. The login page (and the API's answer) says so: a local account with the
+    same name exists; an administrator must delete or rename the local account, or the
+    name must change at the identity provider. A federated session that is already open
+    stops being accepted the moment a local account takes its name.
+
+    **Changed in 1.1.0.** Until then such a sign-in succeeded and acted with the *local*
+    account's policies, so anyone able to create a user called `admin` in the directory
+    became the local administrator. After upgrading, people whose directory name matches
+    a local account can no longer sign in through the provider until one of the two is
+    renamed or the local account is deleted; they can still sign in to the local account
+    with its own password.
 
 ### Group mapping
 
@@ -191,6 +200,22 @@ way silently returns no groups against half the servers in the field.
 !!! warning "Use TLS"
     Without `ldaps://` or `kiok.sso.ldap.starttls=true`, the bind password crosses the
     network in the clear.
+
+### Stricter checks in 1.1.0
+
+1.1.0 links a newer build of the shared sign-on library (ccl-sso 1.0.1), which closes a
+weakness in how a SAML signature was matched to the assertion it signs. With it:
+
+- **SAML** — the signature must cover the assertion that is actually used. An assertion
+  with no audience is refused when the SP entity id is set. A browser sign-in must carry a
+  `Recipient` and a `NotOnOrAfter`, and its `InResponseTo` must match the request this
+  cluster sent.
+- **OpenID Connect** — the master sends a `nonce` with the sign-in request and refuses an
+  ID token that does not carry the same value back.
+
+A provider set up the usual way needs no change. Every master must run the same build:
+during a rolling upgrade a sign-in started on an upgraded master and finished on one that
+is not (or the reverse) can be refused — retry once all masters are upgraded.
 
 ## Behind a load balancer
 

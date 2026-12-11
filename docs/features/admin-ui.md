@@ -51,10 +51,11 @@ The subtitle shows origin, schedule, next run and owner.
 - **Graph** — the task dependency graph (zoom in / out and fit-view controls), and a table of tasks with
   type and dependencies.
 - **Source** — the original source (read-only), the compiled DAG spec, and each task's script or config.
-- **Runs** — the newest 50 runs of this DAG, loaded in one request (`GET /api/v1/runs?dag=<id>`):
-  a **Run history** chart (one point per run at its start time, coloured by outcome, the line showing the
-  duration trend — click a point to open that run) and a table (Run, Trigger, State, Started, Duration;
-  10 per page). While a run of this DAG is still going the tab refreshes itself every 3 seconds.
+- **Runs** — a **Run history** chart of the newest 50 runs (one point per run at its start time, coloured
+  by outcome, the line showing the duration trend — click a point to open that run) and a table of **every**
+  run of this DAG (Run, Trigger, State, Started, Duration), 10 per page. The table asks the server for one
+  page at a time, so older runs are reached with the pager. While a run of this DAG is still going the tab
+  refreshes itself every 3 seconds.
 - **Trigger run** — opens a dialog for optional **arguments**, one `name=value` per line. A line without
   `=` is refused in the dialog; a name that is not `[A-Za-z_][A-Za-z0-9_]*` is refused by the server.
   A shell or python task reads each argument as `KIOK_ARG_<NAME>` (see
@@ -64,13 +65,29 @@ The subtitle shows origin, schedule, next run and owner.
 
 ## Executions
 
-The newest 120 runs across every DAG you may read, newest first, in one request.
+Every run of every DAG you may read, newest first, 20 per page. The page asks the server for one page at a
+time; the pager shows the total (`1–20 of 3187`), so nothing is cut off. (Before 1.1.0 the page held only
+the newest 120 runs.)
 
-- **Search** — over run id, DAG, state and trigger (e.g. `FAILED`).
-- **Table** — Run, DAG, Trigger (`manual`, `scheduled`, `catchup`), State, Started, Finished, Elapsed;
-  20 per page.
-- **Refresh** — reloads the list. While any listed run is still going the page refreshes itself every
+- **Search** — part of the run id. A run id begins with its DAG id, so a DAG id finds that DAG's runs.
+- **State** — a filter next to the search: `PENDING`, `RUNNING`, `SUCCESS`, `FAILED`, `SKIPPED`, `CANCELLED`.
+  A new search or filter starts at the first page.
+- **Table** — Run, DAG, Trigger (`manual`, `scheduled`, `catchup`), State, Started, Finished, Elapsed.
+- **Refresh** — reloads the page shown. While a run on it is still going it refreshes itself every
   4 seconds, so a run turns `SUCCESS` / `FAILED` without a reload.
+
+The same list over REST: `GET /api/v1/runs?offset=0&limit=20` answers
+`{"runs": [...], "total": n, "offset": 0, "limit": 20}` (limit at most 200), optionally with `q=` (part of
+the run id), `state=` and `dag=<id>`. The total counts only runs of DAGs the caller may read. Without
+`offset` the endpoint answers as before: an array of the newest `limit` runs (default 120).
+
+## Paging in the other lists
+
+Lists that can grow are paged, with a search box where one helps: **Schedules** (20 per page),
+**Connections**, **Bundles**, **Git Sync** repositories, **IAM** users, groups and STS sessions, **KMS**
+keys (15 per page), IAM policies (8 per page) and a run's **Job List** (25 tasks per page, searched by
+task id, state or worker). Searching starts at the first page; removing the last row of the last page
+shows the page before it.
 
 ## Execution detail
 
@@ -172,8 +189,9 @@ metadata** (entity ID, sign-on URL and certificate are filled from it). See [Sin
 ### Connections
 
 The list (secrets as `***`), **Edit** (fills the form; `key=***` keeps a secret, `key=` removes a key) and
-**Delete** (browser confirmation). The form: id (no `.`, `}`, `/`, `\` or whitespace), type (`s3`, `git`,
-`secret`, `jdbc`, `kafka`, `generic`), description, `key=value` properties. See [Connections](connections.md).
+**Delete** (browser confirmation). The form: name (no `.`, `}`, `/`, `\` or whitespace; unique — a stored
+name is changed through **Edit**), masking (`generic` or `secret`), description, `key=value` properties (a key once
+per connection). The page lists the key names whose values are shown as `***`. See [Connections](connections.md).
 
 ### Git Sync
 

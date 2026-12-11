@@ -4,7 +4,7 @@ A **connection** is a named, encrypted bag of credentials and endpoint settings.
 
 ## What connections hold
 
-Each connection has an id, a type label, and a set of key/value properties. Typical uses:
+Each connection has a name (its id) and a set of key/value properties. Typical uses:
 
 - **Git credentials** — an SSH `privateKey`, or `username` + `password`/token, for a private repository synced by [Git Sync](git-sync.md).
 - **S3 credentials** — `endpoint`, `region`, `bucket`, `accessKey`, `secretKey`, `pathStyle` — for a [Backup &amp; Restore](backup.md) destination.
@@ -12,14 +12,14 @@ Each connection has an id, a type label, and a set of key/value properties. Typi
 
 ## Registering a connection
 
-Open **Settings → Connections** in the admin UI and fill in **Add / update connection**:
+Open **Settings → Connections** in the admin UI and fill in **Add connection**:
 
 | Field | Meaning |
 |---|---|
 | Connection id | Unique id you reference from DAGs (e.g. `analytics_db`). It may not contain `.`, `}`, `/`, `\` or whitespace — a reference `${conn.<id>.<key>}` could not name it |
-| Type | A label — `s3` / `git` / `secret` / `jdbc` / `kafka` / `generic`. It changes nothing except masking: every value of a `secret` connection is masked |
+| Masking | `generic` (the default) or `secret`. `generic` masks the values whose key looks like a secret (see below); `secret` masks every value of the connection |
 | Description | Free text |
-| Properties | One `key=value` per line |
+| Properties | One `key=value` per line. A key may appear once in a connection |
 
 **Example — a database connection** `analytics_db`:
 
@@ -30,11 +30,23 @@ username=reporter
 password=p4ssw0rd-...
 ```
 
-**Example — a standalone secret** `api_token` (type `secret`) — give it a single property named `value`:
+**Example — a standalone secret** `api_token` — choose `secret` and give it a single property named `value`:
 
 ```
 value=ghp_xxxxxxxxxxxxxxxx
 ```
+
+Two things are checked when a connection is saved:
+
+- **The name is unique.** Adding a name that already exists is refused — change a stored connection with **Edit** on its row.
+- **A key is unique within its connection.** The same key on two lines is refused instead of the last line silently winning.
+
+!!! note "Upgrading from 1.0.0"
+    The type used to be a list (`s3`, `git`, `secret`, `jdbc`, `kafka`, `generic`). Only `secret` ever changed
+    anything — the others were labels — so the list is now `generic` / `secret`. Stored connections keep the label
+    they have and behave as before, and DAG references (`${conn.<id>.<key>}`, `${secret.<name>}`) are unchanged.
+    The API still accepts a `type` field and treats a missing one as `generic`. `POST /api/v1/connections` on a
+    stored name still merges into it; add `?create=true` to have an existing name refused with 409.
 
 Connections are stored in a dedicated **KMS-encrypted RocksDB store** on the leader and synchronised to followers and workers. The leader's copy is authoritative: a connection deleted on the leader is deleted on every follower too (snapshots used to only add, so a deleted connection — credentials included — stayed on the followers and came back if one became leader).
 
